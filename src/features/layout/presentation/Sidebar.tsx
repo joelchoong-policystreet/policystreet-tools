@@ -1,14 +1,9 @@
 import { useState } from "react";
-import { Link, useLocation, useSearchParams } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import {
-  FileText,
-  Database,
-  Receipt,
-  BadgeCheck,
   Users,
   ClipboardList,
   UserCircle,
-  Workflow,
   ChevronDown,
   Settings,
   LogOut,
@@ -16,7 +11,6 @@ import {
   BarChart3,
   MessageSquareWarning,
 } from "lucide-react";
-import { FinishLineIcon } from "@/components/icons/FinishLineIcon";
 import policyStreetLogo from "@/assets/policystreet-logo.svg";
 import { cn } from "@/lib/utils";
 import {
@@ -27,7 +21,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/features/auth/presentation/useAuth";
 import { useIsAdmin } from "@/features/auth/presentation/useIsAdmin";
-import { DEFAULT_MILESTONE_BOARD_ID } from "@/features/milestones/config/milestoneBoards";
 
 interface NavItemProps {
   to: string;
@@ -89,20 +82,11 @@ function Section({ label, icon: Icon, defaultOpen = false, children }: SectionPr
 
 export function Sidebar() {
   const location = useLocation();
-  const [searchParams] = useSearchParams();
   const { signOut } = useAuth();
   const { isAdmin } = useIsAdmin();
   const isActive = (path: string) => location.pathname === path;
-  const isDatabaseQuotation = () => location.pathname === "/database" && searchParams.get("view") === "quotation";
-  const isDatabaseIssuance = () => location.pathname === "/database" && (searchParams.get("view") === "issuance" || !searchParams.get("view"));
-  const isWorkflowActive = (workflowId: string) =>
-    location.pathname.startsWith(`/workflows/${workflowId}`);
   const isDashboardSuite = () =>
     location.pathname.startsWith("/dashboard/");
-  const isMilestonesSuite = () =>
-    location.pathname.startsWith("/milestones") ||
-    location.pathname === "/progress" ||
-    location.pathname === "/branding";
 
   return (
     <div className="fixed left-0 top-0 h-screen w-[110px] border-r border-sidebar-border bg-sidebar text-sidebar-foreground flex flex-col items-center z-50">
@@ -117,18 +101,6 @@ export function Sidebar() {
       </Link>
 
       <nav className="flex-1 w-full overflow-y-auto px-2 py-2 space-y-1">
-        <Section label="Tools" icon={FileText}>
-          <NavItem to="/report" icon={FileText} label="Report Generator" isActive={isActive("/report")} />
-          <NavItem
-            to={`/milestones/${DEFAULT_MILESTONE_BOARD_ID}`}
-            icon={FinishLineIcon}
-            label="Milestones"
-            isActive={isMilestonesSuite()}
-          />
-        </Section>
-
-        <div className="mx-2 my-1 border-t border-sidebar-border" />
-
         <Section label="Dashboard" icon={BarChart3} defaultOpen={isDashboardSuite()}>
           <NavItem
             to="/dashboard/consumer-data"
@@ -144,19 +116,6 @@ export function Sidebar() {
             isActive={isActive("/dashboard/exit-intent")}
             indent
           />
-        </Section>
-
-        <div className="mx-2 my-1 border-t border-sidebar-border" />
-
-        <Section label="Database" icon={Database}>
-          <NavItem to="/database?view=quotation" icon={Receipt} label="Quotation" isActive={isDatabaseQuotation()} />
-          <NavItem to="/database?view=issuance" icon={BadgeCheck} label="Issuance" isActive={isDatabaseIssuance()} />
-        </Section>
-
-        <div className="mx-2 my-1 border-t border-sidebar-border" />
-
-        <Section label="Workflows" icon={Workflow}>
-          <NavItem to="/workflows/affiliates" icon={Workflow} label="Affiliates" isActive={isWorkflowActive("affiliates")} />
         </Section>
 
         {isAdmin && (
