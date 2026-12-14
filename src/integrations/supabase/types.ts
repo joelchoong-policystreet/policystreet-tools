@@ -23,6 +23,7 @@ export type Database = {
           time: string
           user_name: string
         }
+        ComputedFields: never
         Insert: {
           change: string
           event_type: string
@@ -48,6 +49,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           department_id: string
@@ -70,12 +72,142 @@ export type Database = {
           },
         ]
       }
+      consumer_data_daily: {
+        Row: {
+          created_at: string
+          date: string
+          leads_cnt: number
+          new_customer_amount: number
+          new_policy: number
+          policy_cnt: number
+          request_cnt: number | null
+          returning_customer_amount: number
+          returning_policy: number
+          total_amount: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          date: string
+          leads_cnt?: number
+          new_customer_amount?: number
+          new_policy?: number
+          policy_cnt?: number
+          request_cnt?: number | null
+          returning_customer_amount?: number
+          returning_policy?: number
+          total_amount?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          date?: string
+          leads_cnt?: number
+          new_customer_amount?: number
+          new_policy?: number
+          policy_cnt?: number
+          request_cnt?: number | null
+          returning_customer_amount?: number
+          returning_policy?: number
+          total_amount?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      consumer_data_daily_backup_20260427: {
+        Row: {
+          created_at: string | null
+          date: string | null
+          new_customer_amount: number | null
+          new_policy: number | null
+          policy_cnt: number | null
+          quotation_cnt: number | null
+          request_cnt: number | null
+          returning_customer_amount: number | null
+          returning_policy: number | null
+          total_amount: number | null
+          updated_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string | null
+          date?: string | null
+          new_customer_amount?: number | null
+          new_policy?: number | null
+          policy_cnt?: number | null
+          quotation_cnt?: number | null
+          request_cnt?: number | null
+          returning_customer_amount?: number | null
+          returning_policy?: number | null
+          total_amount?: number | null
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          date?: string | null
+          new_customer_amount?: number | null
+          new_policy?: number | null
+          policy_cnt?: number | null
+          quotation_cnt?: number | null
+          request_cnt?: number | null
+          returning_customer_amount?: number | null
+          returning_policy?: number | null
+          total_amount?: number | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      consumer_data_daily_staging: {
+        Row: {
+          date: string | null
+          id: number
+          leads_cnt: number | null
+          new_customer_amount: number | null
+          new_policy: number | null
+          policy_cnt: number | null
+          request_cnt: number | null
+          returning_customer_amount: number | null
+          returning_policy: number | null
+          total_amount: number | null
+          uploaded_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          date?: string | null
+          id?: number
+          leads_cnt?: number | null
+          new_customer_amount?: number | null
+          new_policy?: number | null
+          policy_cnt?: number | null
+          request_cnt?: number | null
+          returning_customer_amount?: number | null
+          returning_policy?: number | null
+          total_amount?: number | null
+          uploaded_at?: string
+        }
+        Update: {
+          date?: string | null
+          id?: number
+          leads_cnt?: number | null
+          new_customer_amount?: number | null
+          new_policy?: number | null
+          policy_cnt?: number | null
+          request_cnt?: number | null
+          returning_customer_amount?: number | null
+          returning_policy?: number | null
+          total_amount?: number | null
+          uploaded_at?: string
+        }
+        Relationships: []
+      }
       departments: {
         Row: {
           created_at: string
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -85,6 +217,296 @@ export type Database = {
           created_at?: string
           id?: string
           name?: string
+        }
+        Relationships: []
+      }
+      exit_intent_clusters: {
+        Row: {
+          code: string
+          description: string | null
+          group_key: string
+          is_priority: boolean
+          name: string
+          sort_order: number
+          tagging_rule: string
+        }
+        ComputedFields: never
+        Insert: {
+          code: string
+          description?: string | null
+          group_key: string
+          is_priority?: boolean
+          name: string
+          sort_order?: number
+          tagging_rule: string
+        }
+        Update: {
+          code?: string
+          description?: string | null
+          group_key?: string
+          is_priority?: boolean
+          name?: string
+          sort_order?: number
+          tagging_rule?: string
+        }
+        Relationships: []
+      }
+      exit_intent_investigations: {
+        Row: {
+          car_make_model: string | null
+          car_year: number | null
+          cheapest_premium: number | null
+          confidence: string | null
+          corrected_cluster_code: string | null
+          cover_type: string | null
+          ehailing_insurers: string[] | null
+          insurers_declined: string[] | null
+          insurers_shown: string[] | null
+          investigated_at: string
+          issue_key: string | null
+          jira_draft: string | null
+          quote_status: string
+          root_cause: string | null
+          root_cause_type: string | null
+          segment: string | null
+          slack_ts: string
+          sum_insured: number | null
+          triage: string
+          verifier_verdict: string | null
+          written_by: string
+        }
+        ComputedFields: never
+        Insert: {
+          car_make_model?: string | null
+          car_year?: number | null
+          cheapest_premium?: number | null
+          confidence?: string | null
+          corrected_cluster_code?: string | null
+          cover_type?: string | null
+          ehailing_insurers?: string[] | null
+          insurers_declined?: string[] | null
+          insurers_shown?: string[] | null
+          investigated_at?: string
+          issue_key?: string | null
+          jira_draft?: string | null
+          quote_status?: string
+          root_cause?: string | null
+          root_cause_type?: string | null
+          segment?: string | null
+          slack_ts: string
+          sum_insured?: number | null
+          triage: string
+          verifier_verdict?: string | null
+          written_by?: string
+        }
+        Update: {
+          car_make_model?: string | null
+          car_year?: number | null
+          cheapest_premium?: number | null
+          confidence?: string | null
+          corrected_cluster_code?: string | null
+          cover_type?: string | null
+          ehailing_insurers?: string[] | null
+          insurers_declined?: string[] | null
+          insurers_shown?: string[] | null
+          investigated_at?: string
+          issue_key?: string | null
+          jira_draft?: string | null
+          quote_status?: string
+          root_cause?: string | null
+          root_cause_type?: string | null
+          segment?: string | null
+          slack_ts?: string
+          sum_insured?: number | null
+          triage?: string
+          verifier_verdict?: string | null
+          written_by?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "exit_intent_investigations_corrected_cluster_code_fkey"
+            columns: ["corrected_cluster_code"]
+            isOneToOne: false
+            referencedRelation: "exit_intent_clusters"
+            referencedColumns: ["code"]
+          },
+          {
+            foreignKeyName: "exit_intent_investigations_slack_ts_fkey"
+            columns: ["slack_ts"]
+            isOneToOne: true
+            referencedRelation: "exit_intent_submissions"
+            referencedColumns: ["slack_ts"]
+          },
+        ]
+      }
+      exit_intent_notes: {
+        Row: {
+          as_of: string
+          is_final: boolean
+          items: NonNullable<Json>
+          period_month: string
+          subtitle: string | null
+          title: string
+          updated_at: string
+          written_by: string
+        }
+        ComputedFields: never
+        Insert: {
+          as_of?: string
+          is_final?: boolean
+          items?: NonNullable<Json>
+          period_month: string
+          subtitle?: string | null
+          title: string
+          updated_at?: string
+          written_by?: string
+        }
+        Update: {
+          as_of?: string
+          is_final?: boolean
+          items?: NonNullable<Json>
+          period_month?: string
+          subtitle?: string | null
+          title?: string
+          updated_at?: string
+          written_by?: string
+        }
+        Relationships: []
+      }
+      exit_intent_subclusters: {
+        Row: {
+          cluster_code: string
+          description: string | null
+          id: number
+          name: string
+          sort_order: number
+          tagging_rule: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          cluster_code: string
+          description?: string | null
+          id?: number
+          name: string
+          sort_order?: number
+          tagging_rule?: string | null
+        }
+        Update: {
+          cluster_code?: string
+          description?: string | null
+          id?: number
+          name?: string
+          sort_order?: number
+          tagging_rule?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "exit_intent_subclusters_cluster_code_fkey"
+            columns: ["cluster_code"]
+            isOneToOne: false
+            referencedRelation: "exit_intent_clusters"
+            referencedColumns: ["code"]
+          },
+        ]
+      }
+      exit_intent_submissions: {
+        Row: {
+          cluster_code: string
+          created_at: string
+          customer_category: string | null
+          feedback: string
+          feedback_gloss: string | null
+          is_test: boolean
+          quotation_id: string | null
+          quotation_url: string | null
+          slack_ts: string
+          subcluster_id: number | null
+          submitted_at: string
+          tag_note: string | null
+          tagged_at: string
+          tagged_by: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          cluster_code: string
+          created_at?: string
+          customer_category?: string | null
+          feedback: string
+          feedback_gloss?: string | null
+          is_test?: boolean
+          quotation_id?: string | null
+          quotation_url?: string | null
+          slack_ts: string
+          subcluster_id?: number | null
+          submitted_at: string
+          tag_note?: string | null
+          tagged_at?: string
+          tagged_by?: string
+          updated_at?: string
+        }
+        Update: {
+          cluster_code?: string
+          created_at?: string
+          customer_category?: string | null
+          feedback?: string
+          feedback_gloss?: string | null
+          is_test?: boolean
+          quotation_id?: string | null
+          quotation_url?: string | null
+          slack_ts?: string
+          subcluster_id?: number | null
+          submitted_at?: string
+          tag_note?: string | null
+          tagged_at?: string
+          tagged_by?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "exit_intent_submissions_cluster_code_fkey"
+            columns: ["cluster_code"]
+            isOneToOne: false
+            referencedRelation: "exit_intent_clusters"
+            referencedColumns: ["code"]
+          },
+          {
+            foreignKeyName: "exit_intent_submissions_subcluster_id_fkey"
+            columns: ["subcluster_id"]
+            isOneToOne: false
+            referencedRelation: "exit_intent_subclusters"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      exit_intent_sync_runs: {
+        Row: {
+          caught_up: boolean
+          id: number
+          note: string | null
+          ran_at: string
+          rows_inserted: number
+          window_from: string | null
+          window_to: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          caught_up?: boolean
+          id?: number
+          note?: string | null
+          ran_at?: string
+          rows_inserted?: number
+          window_from?: string | null
+          window_to?: string | null
+        }
+        Update: {
+          caught_up?: boolean
+          id?: number
+          note?: string | null
+          ran_at?: string
+          rows_inserted?: number
+          window_from?: string | null
+          window_to?: string | null
         }
         Relationships: []
       }
@@ -98,6 +520,7 @@ export type Database = {
           normalised_id: string
           old_value: string | null
         }
+        ComputedFields: never
         Insert: {
           changed_at?: string
           changed_by: string
@@ -155,6 +578,7 @@ export type Database = {
           vehicle_no: string | null
           verification_status: string
         }
+        ComputedFields: never
         Insert: {
           billing_id: string
           client_name?: string | null
@@ -167,7 +591,7 @@ export type Database = {
           id?: string
           insurer: string
           issue_date: string
-          issue_year?: number | null
+          issue_year?: never
           ncd?: string | null
           premium?: string | null
           project?: string | null
@@ -195,7 +619,7 @@ export type Database = {
           id?: string
           insurer?: string
           issue_date?: string
-          issue_year?: number | null
+          issue_year?: never
           ncd?: string | null
           premium?: string | null
           project?: string | null
@@ -274,6 +698,7 @@ export type Database = {
           vehicle_no: string | null
           vehicle_type: string | null
         }
+        ComputedFields: never
         Insert: {
           account_no?: string | null
           agent_code?: string | null
@@ -388,6 +813,7 @@ export type Database = {
           purchased_date: string | null
           time_lapsed: string | null
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           coverage?: string | null
@@ -424,6 +850,25 @@ export type Database = {
           },
         ]
       }
+      milestone_boards: {
+        Row: {
+          created_at: string
+          id: string
+          label: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id: string
+          label: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          label?: string
+        }
+        Relationships: []
+      }
       milestone_task_checklist_items: {
         Row: {
           completed: boolean
@@ -433,6 +878,7 @@ export type Database = {
           label: string
           task_id: string
         }
+        ComputedFields: never
         Insert: {
           completed?: boolean
           completed_at?: string | null
@@ -469,6 +915,7 @@ export type Database = {
           owner: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string
@@ -497,8 +944,48 @@ export type Database = {
           },
         ]
       }
+      milestone_updates: {
+        Row: {
+          author_name: string
+          created_at: string
+          id: string
+          kind: string
+          message: string
+          milestone_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_name: string
+          created_at?: string
+          id?: string
+          kind: string
+          message: string
+          milestone_id: string
+          user_id: string
+        }
+        Update: {
+          author_name?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          message?: string
+          milestone_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "milestone_updates_milestone_id_fkey"
+            columns: ["milestone_id"]
+            isOneToOne: false
+            referencedRelation: "milestones"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       milestones: {
         Row: {
+          board_id: string
           completed_at: string | null
           created_at: string
           department: string
@@ -515,7 +1002,9 @@ export type Database = {
           user_id: string
           year: number
         }
+        ComputedFields: never
         Insert: {
+          board_id?: string
           completed_at?: string | null
           created_at?: string
           department: string
@@ -533,6 +1022,7 @@ export type Database = {
           year: number
         }
         Update: {
+          board_id?: string
           completed_at?: string | null
           created_at?: string
           department?: string
@@ -581,6 +1071,7 @@ export type Database = {
           vehicle_make_model: string | null
           vehicle_no: string | null
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           created_at?: string
@@ -658,6 +1149,7 @@ export type Database = {
           name: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -676,23 +1168,58 @@ export type Database = {
         }
         Relationships: []
       }
+      quotation_conversion_daily: {
+        Row: {
+          avg_insurers_converted: number
+          avg_insurers_not_converted: number
+          converted_requests: number
+          created_at: string
+          not_converted_requests: number
+          request_date: string
+          total_requests: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          avg_insurers_converted?: number
+          avg_insurers_not_converted?: number
+          converted_requests?: number
+          created_at?: string
+          not_converted_requests?: number
+          request_date: string
+          total_requests?: number
+          updated_at?: string
+        }
+        Update: {
+          avg_insurers_converted?: number
+          avg_insurers_not_converted?: number
+          converted_requests?: number
+          created_at?: string
+          not_converted_requests?: number
+          request_date?: string
+          total_requests?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       upload_errors: {
         Row: {
           company_id: string
           created_at: string
           file_name: string | null
           id: string
-          raw_data: Json
+          raw_data: NonNullable<Json>
           rejection_reason: string
           source: string
           workflow: string | null
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           created_at?: string
           file_name?: string | null
           id?: string
-          raw_data: Json
+          raw_data: NonNullable<Json>
           rejection_reason: string
           source: string
           workflow?: string | null
@@ -702,7 +1229,7 @@ export type Database = {
           created_at?: string
           file_name?: string | null
           id?: string
-          raw_data?: Json
+          raw_data?: NonNullable<Json>
           rejection_reason?: string
           source?: string
           workflow?: string | null
@@ -724,6 +1251,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -738,9 +1266,53 @@ export type Database = {
         }
         Relationships: []
       }
+      utm_vehicle_count: {
+        Row: {
+          created_at: string
+          request_date: string
+          total_requests: number
+          total_sales: number
+          total_vehicle_no: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          request_date: string
+          total_requests?: number
+          total_sales?: number
+          total_vehicle_no?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          request_date?: string
+          total_requests?: number
+          total_sales?: number
+          total_vehicle_no?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
-      [_ in never]: never
+      consumer_data_period_rollup: {
+        Row: {
+          leads_cnt: number | null
+          new_customer_amount: number | null
+          new_policy: number | null
+          period_end_date: string | null
+          period_start_date: string | null
+          period_type: string | null
+          period_value: string | null
+          policy_cnt: number | null
+          returning_customer_amount: number | null
+          returning_policy: number | null
+          total_amount: number | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
     }
     Functions: {
       has_role: {
@@ -775,12 +1347,12 @@ export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -804,11 +1376,11 @@ export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -829,11 +1401,11 @@ export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -854,11 +1426,11 @@ export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -871,11 +1443,11 @@ export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never,
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
