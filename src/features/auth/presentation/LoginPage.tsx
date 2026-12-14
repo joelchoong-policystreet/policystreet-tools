@@ -42,7 +42,7 @@ export default function LoginPage() {
           </div>
 
           <div className="space-y-6">
-            <h1 className="text-2xl font-semibold tracking-tight">Sign In Now</h1>
+            <h1 className="font-display text-2xl font-bold tracking-tight">Sign In Now</h1>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="email">Email *</Label>
@@ -85,10 +85,10 @@ export default function LoginPage() {
       </div>
 
       {/* Right: Copy / welcome */}
-      <div className="hidden lg:flex flex-1 items-center justify-center bg-gradient-to-br from-blue-700 via-blue-600 to-blue-500 p-12">
+      <div className="hidden lg:flex flex-1 items-center justify-center bg-gradient-to-br from-headline to-brand-dark p-12">
         <div className="max-w-md text-center text-white space-y-6">
-          <h2 className="text-4xl font-bold tracking-tight">Welcome to Policystreet</h2>
-          <p className="text-lg text-blue-100">
+          <h2 className="font-display text-4xl font-bold tracking-tight text-white">Welcome to PolicyStreet</h2>
+          <p className="text-lg text-white/80">
             Turn your sales process into a state of the art, revenue-generating machine. Manage Your
             Pipeline with Total Visibility.
           </p>

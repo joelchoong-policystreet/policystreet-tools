@@ -8,52 +8,62 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* PolicyStreet brand tokens (source: Figma "Consumer Car Insurance" variables).
+       Use these via Tailwind classes (bg-primary, text-headline, border-border…);
+       never hard-code hex or Tailwind palette colours (blue-500, indigo-600…).
+       See docs/brand-and-layout.md. */
+
+    --background: 0 0% 97%;            /* Sea Salt #F7F7F7: page background */
+    --foreground: 0 0% 8%;             /* Black #141414: body text */
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 0 0% 8%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 0 0% 8%;
 
-    /* Bright blue for primary / highlights (same as sidebar active state) */
-    --primary: 217.2 91.2% 59.8%;
+    --primary: 206 100% 50%;           /* PS Blue #0091FF: buttons, links, selected */
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 212 37% 92%;          /* Alice Blue #E3EAF2: light fills */
+    --secondary-foreground: 224 56% 28%; /* PS Dark Blue #203570 */
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 212 37% 92%;              /* Alice Blue #E3EAF2 */
+    --muted-foreground: 213 30% 45%;   /* Blue Grey #7092BB, deepened to pass AA text contrast */
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 212 37% 92%;
+    --accent-foreground: 224 56% 28%;
 
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 217.2 91.2% 59.8%;
+    --border: 213 36% 83%;             /* Columbia Blue #C4D2E3 */
+    --input: 213 36% 83%;
+    --ring: 206 100% 50%;
 
     --radius: 0.5rem;
 
-    --sidebar-background: 222.2 47.4% 35%;
+    --headline: 218 59% 17%;           /* Headline #122545: page and card titles */
+    --brand-dark: 224 56% 28%;         /* PS Dark Blue #203570: dark accents */
+    --success: 137 63% 39%;            /* Pigment Green #24A148: totals, success */
+    --success-foreground: 0 0% 100%;
+    --warning: 49 100% 50%;            /* PS Yellow #FFD100: tags */
+    --warning-foreground: 218 59% 17%;
 
-    --sidebar-foreground: 210 40% 98%;
+    /* Chart series, fixed order; checked for colour-blind separation */
+    --chart-1: 206 100% 50%;           /* PS Blue #0091FF */
+    --chart-2: 137 63% 39%;            /* Pigment Green #24A148 */
+    --chart-3: 230 44% 43%;            /* Navy #3E4E9E (PS Dark Blue lifted for charts) */
+    --chart-4: 44 100% 45%;            /* Gold #E8AC00 (PS Yellow deepened for charts) */
 
-    --sidebar-primary: 210 40% 98%;
-
-    --sidebar-primary-foreground: 222.2 47.4% 11.2%;
-
-    --sidebar-accent: 210 40% 96%;
-
-    --sidebar-accent-foreground: 222.2 47.4% 11.2%;
-
-    --sidebar-border: 222.2 47.4% 40%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: 224 56% 28%; /* PS Dark Blue #203570 */
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 206 100% 50%;   /* active item: PS Blue */
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 100%;
+    --sidebar-accent-foreground: 218 59% 17%;
+    --sidebar-border: 224 40% 36%;
+    --sidebar-ring: 206 100% 50%;
   }
 
   .dark {
@@ -66,8 +76,7 @@ All colors MUST be HSL.
     --popover: 222.2 84% 4.9%;
     --popover-foreground: 210 40% 98%;
 
-    /* Same bright blue for primary in dark mode */
-    --primary: 217.2 91.2% 59.8%;
+    --primary: 206 100% 50%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 217.2 32.6% 17.5%;
@@ -102,6 +111,12 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-headline;
   }
 }

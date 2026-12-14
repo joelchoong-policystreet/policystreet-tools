@@ -29,6 +29,7 @@ import { ClusterSizesCard } from "./components/ClusterSizesCard";
 import { TrendCard } from "./components/TrendCard";
 import { SubclusterCard } from "./components/SubclusterCard";
 import { SubmissionsCard } from "./components/SubmissionsCard";
+import { PageShell } from "@/shared/components/PageShell";
 
 const SHELL = "rounded-2xl border-2 border-border/80 shadow-sm overflow-hidden";
 
@@ -91,8 +92,7 @@ export default function ExitIntentDashboardPage() {
       : "not synced yet";
 
   return (
-    <div className="min-h-screen bg-background">
-      <main className="container max-w-7xl py-8">
+    <PageShell width="wide">
         <PageHeader
           icon={MessageSquareWarning}
           title="Exit Intent Feedback"
@@ -229,7 +229,6 @@ export default function ExitIntentDashboardPage() {
             />
           </div>
         )}
-      </main>
-    </div>
+    </PageShell>
   );
 }

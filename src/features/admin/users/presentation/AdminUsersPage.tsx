@@ -34,6 +34,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
+import { PageShell } from "@/shared/components/PageShell";
 
 type AppRole = Database["public"]["Enums"]["app_role"];
 type UserRole = "admin" | "user";
@@ -193,8 +194,7 @@ export default function AdminUsersPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <main className="container py-8">
+    <PageShell>
         <PageHeader
           icon={UsersIcon}
           title="Users"
@@ -267,7 +267,6 @@ export default function AdminUsersPage() {
             )}
           </CardContent>
         </Card>
-      </main>
 
       <Dialog open={addOpen} onOpenChange={(open) => !open && closeAddDialog()}>
         <DialogContent className="sm:max-w-md">
@@ -300,7 +299,7 @@ export default function AdminUsersPage() {
                     title="Copy password"
                   >
                     {copied ? (
-                      <Check className="h-4 w-4 text-green-600" />
+                      <Check className="h-4 w-4 text-success" />
                     ) : (
                       <Copy className="h-4 w-4" />
                     )}
@@ -375,6 +374,6 @@ export default function AdminUsersPage() {
           )}
         </DialogContent>
       </Dialog>
-    </div>
+    </PageShell>
   );
 }

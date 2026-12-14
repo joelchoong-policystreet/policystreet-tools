@@ -36,6 +36,7 @@ import {
   PaginationPrevious,
 } from "@/components/ui/pagination";
 import { getPaginationPageItems } from "@/shared/lib/pagination";
+import { PageShell } from "@/shared/components/PageShell";
 
 const OCR_CSV_UPLOAD_CHANGE = "OCR Data CSV uploaded";
 
@@ -273,8 +274,7 @@ export default function AdminAuditLogsPage() {
   }, [totalPages]);
 
   return (
-    <div className="min-h-screen bg-background">
-      <main className="container py-8">
+    <PageShell>
         <PageHeader
           icon={ClipboardList}
           title="Audit Log"
@@ -443,7 +443,6 @@ export default function AdminAuditLogsPage() {
             )}
           </DialogContent>
         </Dialog>
-      </main>
-    </div>
+    </PageShell>
   );
 }

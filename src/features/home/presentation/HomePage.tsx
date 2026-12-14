@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, BarChart3, MessageSquareWarning } from "lucide-react";
+import { PageShell } from "@/shared/components/PageShell";
 
 const TOOLS = [
   {
@@ -18,8 +19,7 @@ const TOOLS = [
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-background">
-      <main className="container py-20 space-y-12">
+    <PageShell className="py-20 space-y-12">
         <div className="space-y-4">
           <h1 className="text-4xl font-bold tracking-tight">Welcome</h1>
           <p className="text-xl text-muted-foreground max-w-2xl">
@@ -45,7 +45,6 @@ export default function HomePage() {
             </Link>
           ))}
         </div>
-      </main>
-    </div>
+    </PageShell>
   );
 }

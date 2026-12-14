@@ -57,6 +57,7 @@ import { CustomersChart } from "./components/charts/CustomersChart";
 import { DetailedBreakdownChart } from "./components/charts/DetailedBreakdownChart";
 import { InsurersComparisonChart } from "./components/charts/InsurersComparisonChart";
 import { UtmVehicleCountChart } from "./components/charts/UtmVehicleCountChart";
+import { PageShell } from "@/shared/components/PageShell";
 
 const QUADRANT_CARD_HEIGHT_CLASS = "h-[700px]";
 const QUADRANT_CARD_SHELL_CLASS =
@@ -268,8 +269,7 @@ export default function ConsumerDataDashboardPage() {
   );
 
   return (
-    <div className="min-h-screen bg-background">
-      <main className="container max-w-7xl py-8">
+    <PageShell width="wide">
         <PageHeader icon={BarChart3} title="Consumer Sales" description="" />
 
         {isError && (
@@ -948,7 +948,6 @@ export default function ConsumerDataDashboardPage() {
             )}
           </DialogContent>
         </Dialog>
-      </main>
-    </div>
+    </PageShell>
   );
 }

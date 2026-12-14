@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { PageShell } from "@/shared/components/PageShell";
 
 type AppRole = Database["public"]["Enums"]["app_role"];
 
@@ -72,8 +73,7 @@ export default function AdminRolesPage() {
   });
 
   return (
-    <div className="min-h-screen bg-background">
-      <main className="container py-8">
+    <PageShell>
         <PageHeader
           icon={Shield}
           title="Roles"
@@ -143,7 +143,6 @@ export default function AdminRolesPage() {
             )}
           </CardContent>
         </Card>
-      </main>
-    </div>
+    </PageShell>
   );
 }

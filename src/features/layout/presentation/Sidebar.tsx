@@ -38,7 +38,7 @@ function NavItem({ to, icon: Icon, label, isActive, indent }: NavItemProps) {
         "flex flex-col items-center gap-1 rounded-lg px-2 py-2.5 text-xs font-medium transition-colors",
         indent && "scale-[0.85]",
         isActive
-          ? "bg-sidebar-ring/80 text-white"
+          ? "bg-sidebar-primary text-sidebar-primary-foreground"
           : "text-sidebar-foreground/70 hover:bg-sidebar-accent/20 hover:text-sidebar-foreground"
       )}
     >
@@ -95,7 +95,7 @@ export function Sidebar() {
         className="border-b border-sidebar-border w-full px-2 py-3 flex flex-col items-center gap-1.5 hover:bg-sidebar-accent/10 transition-colors"
       >
         <img src={policyStreetLogo} alt="PolicyStreet" className="w-full h-auto brightness-0 invert" />
-        <span className="rounded-md bg-gradient-to-r from-blue-400 to-blue-600 px-2 py-0.5 text-[10px] font-bold text-white">
+        <span className="rounded-md bg-primary px-2 py-0.5 text-[10px] font-bold text-white">
           Tools
         </span>
       </Link>
@@ -138,7 +138,7 @@ export function Sidebar() {
               className={cn(
                 "flex w-full flex-col items-center gap-1 rounded-lg px-2 py-3 text-xs font-medium transition-colors",
                 isActive("/profile")
-                  ? "bg-sidebar-ring/80 text-white"
+                  ? "bg-sidebar-primary text-sidebar-primary-foreground"
                   : "text-sidebar-foreground/70 hover:bg-sidebar-accent/20 hover:text-sidebar-foreground"
               )}
             >

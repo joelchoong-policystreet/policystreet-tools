@@ -55,7 +55,7 @@ export function ClusterSizesCard({ stats, compareLabel }: { stats: ClusterStat[]
               <span
                 className={cn(
                   "text-right font-mono text-[13px] tabular-nums",
-                  d !== null && d >= 1 && "font-semibold text-red-700",
+                  d !== null && d >= 1 && "font-semibold text-destructive",
                   d !== null && d <= -1 && "font-semibold text-teal-700"
                 )}
                 title="Percentage-point change in share"

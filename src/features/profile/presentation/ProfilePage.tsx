@@ -8,6 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import { PageShell } from "@/shared/components/PageShell";
 
 export default function ProfilePage() {
   const { user } = useAuth();
@@ -42,8 +43,7 @@ export default function ProfilePage() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <main className="container py-8 max-w-2xl">
+    <PageShell width="narrow">
         <PageHeader
           icon={UserCircle}
           title="Profile"
@@ -116,7 +116,7 @@ export default function ProfilePage() {
                 <p
                   className={cn(
                     "text-sm",
-                    message.type === "success" ? "text-green-600" : "text-destructive"
+                    message.type === "success" ? "text-success" : "text-destructive"
                   )}
                 >
                   {message.text}
@@ -128,7 +128,6 @@ export default function ProfilePage() {
             </form>
           </CardContent>
         </Card>
-      </main>
-    </div>
+    </PageShell>
   );
 }
