@@ -35,6 +35,7 @@ import {
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { PageShell } from "@/shared/components/PageShell";
+import { toast } from "sonner";
 
 type AppRole = Database["public"]["Enums"]["app_role"];
 type UserRole = "admin" | "user";
@@ -147,11 +148,31 @@ export default function AdminUsersPage() {
   });
 
   const updateStatusMutation = useMutation({
+    // Goes through the admin-set-user-status function so deactivating also
+    // bans the login (a profile label alone doesn't stop someone signing in).
     mutationFn: async ({ id, status }: { id: string; status: UserStatus }) => {
-      const { error } = await supabase.from("profiles").update({ status }).eq("id", id);
-      if (error) throw error;
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) throw new Error("Not authenticated");
+      const res = await fetch(
+        `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/admin-set-user-status`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${session.access_token}`,
+            apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+          },
+          body: JSON.stringify({ userId: id, status }),
+        }
+      );
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(body.error || "Failed to update user status");
     },
     onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin-users"] });
+    },
+    onError: (err: Error) => {
+      toast.error(err.message);
       queryClient.invalidateQueries({ queryKey: ["admin-users"] });
     },
   });
