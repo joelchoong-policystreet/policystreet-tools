@@ -27,6 +27,7 @@ Use `COLORS` in `src/features/dashboard/quotation-weekday/utils/colors.ts` (or `
 - At most 4 series per chart. More than that goes into "Other" or a second chart.
 - Every chart has a legend and a data table (gold is low-contrast on white).
 - The Exit Intent dashboard keeps its own meaning-based colours (bug = red, price = amber…).
+- The Vehicle Popup dashboard uses outcome colours from the theme tokens: passed / purchased = success, unresolved = primary, motorcycle rejected = destructive, other rejections = chart-4, input paths = chart-3, no action yet = border (see `src/features/dashboard/vehicle-popup/utils/colors.ts`).
 
 ## Fonts
 

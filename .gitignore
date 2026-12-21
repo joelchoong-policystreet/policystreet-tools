@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Claude desktop outputs (may hold data exports with customer personal data)
+Claude outputs/

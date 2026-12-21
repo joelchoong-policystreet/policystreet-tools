@@ -23,6 +23,9 @@ const ConsumerDataDashboardPage = React.lazy(
 const ExitIntentDashboardPage = React.lazy(
   () => import("@/features/dashboard/exit-intent/ExitIntentDashboardPage")
 );
+const VehiclePopupDashboardPage = React.lazy(
+  () => import("@/features/dashboard/vehicle-popup/VehiclePopupDashboardPage")
+);
 
 const SIDEBAR_WIDTH = 110;
 
@@ -49,6 +52,7 @@ function AppLayout() {
               <Route path="/" element={<HomePage />} />
               <Route path="/dashboard/consumer-data" element={<ConsumerDataDashboardPage />} />
               <Route path="/dashboard/exit-intent" element={<ExitIntentDashboardPage />} />
+              <Route path="/dashboard/vehicle-popup" element={<VehiclePopupDashboardPage />} />
               <Route path="/admin/users" element={<AdminRoute><AdminUsersPage /></AdminRoute>} />
               <Route path="/admin/roles" element={<AdminRoute><AdminRolesPage /></AdminRoute>} />
               <Route path="/admin/audit-logs" element={<AdminRoute><AdminAuditLogsPage /></AdminRoute>} />

@@ -10,6 +10,7 @@ import {
   Shield,
   BarChart3,
   MessageSquareWarning,
+  Car,
 } from "lucide-react";
 import policyStreetLogo from "@/assets/policystreet-logo.svg";
 import { cn } from "@/lib/utils";
@@ -114,6 +115,13 @@ export function Sidebar() {
             icon={MessageSquareWarning}
             label="Exit Intent"
             isActive={isActive("/dashboard/exit-intent")}
+            indent
+          />
+          <NavItem
+            to="/dashboard/vehicle-popup"
+            icon={Car}
+            label="Vehicle Popup"
+            isActive={isActive("/dashboard/vehicle-popup")}
             indent
           />
         </Section>
