@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, BarChart3, MessageSquareWarning } from "lucide-react";
+import { ArrowRight, BarChart3, Car, MessageSquareWarning } from "lucide-react";
 import { PageShell } from "@/shared/components/PageShell";
 
 const TOOLS = [
@@ -14,6 +14,12 @@ const TOOLS = [
     icon: MessageSquareWarning,
     title: "Exit Intent",
     description: "See why customers leave the quote journey, grouped by reason.",
+  },
+  {
+    to: "/dashboard/vehicle-popup",
+    icon: Car,
+    title: "Vehicle Popup",
+    description: "Track vehicle details popup journeys, from manual input or car grant upload to quotes and purchases.",
   },
 ];
 
